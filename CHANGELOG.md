@@ -1,3 +1,16 @@
+## 5.13.0
+
+**Compatibility:** `append` needs csdmart ≥ 1.8.3; the rest is unchanged.
+
+### Added
+
+- **`Dmart.append(space, subpath, shortname, resourceType, content)`:** adds
+  `{lines: [...]}` (JSON values, one per line) to a jsonl attachment, or
+  `{rows: [[...], ...]}` (arrays of cells, as many as the header has columns)
+  to a csv one, at its end. The answer's record carries `appended`, the file's
+  new `length` in bytes and its `checksum`. `RequestType.append` and the
+  `AppendContent` type come with it.
+
 ## 5.12.0
 
 **Compatibility:** the second-factor calls need csdmart ≥ 1.8.1; the rest is

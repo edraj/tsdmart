@@ -4,6 +4,7 @@ import {
     headers,
     HealthType,
     QueryType,
+    RequestType,
     SortType,
     Status,
 } from "./dmart.model.js";
@@ -11,6 +12,7 @@ import type {
     ActionRequest,
     ActionRequestRecord,
     ActionResponse,
+    AppendContent,
     ApiQueryResponse,
     ApiResponse,
     ClientConfigResponse,
@@ -33,6 +35,7 @@ import type {
     ProfileResponse,
     ProgressTicketRequest,
     QueryRequest,
+    ResourceType,
     ResourcesFromCSVRequest,
     ResponseEntry,
     RetrieveEntryRequest,
@@ -711,6 +714,28 @@ export class Dmart {
             headers,
         });
         return res?.data;
+    }
+
+    /**
+     * Adds lines to a jsonl attachment, or rows to a csv one, at its end
+     * (csdmart 1.8.3+), for whoever may update it. Appends made at the same
+     * time are all kept. The answer's record carries `appended` (how many),
+     * the file's new `length` in bytes and its `checksum`.
+     * @param resource_type - the attachment's resource type, as stored (e.g. `data_asset`, `jsonl`, `csv`)
+     * @param content - `{lines: [...]}` for jsonl, `{rows: [[...], ...]}` for csv
+     */
+    public static async append(
+        space_name: string,
+        subpath: string,
+        shortname: string,
+        resource_type: ResourceType,
+        content: AppendContent
+    ): Promise<ActionResponse> {
+        return Dmart.request({
+            space_name,
+            request_type: RequestType.append,
+            records: [{ resource_type, subpath, shortname, attributes: { ...content } }],
+        });
     }
 
     /**

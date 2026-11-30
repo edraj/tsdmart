@@ -12,7 +12,8 @@ on:
   push:
     branches: ["main"]
   pull_request:
-    branches: ["main"]
+    # release/** carries what waits for a csdmart release (release/1.9.0).
+    branches: ["main", "release/**"]
 
 # Least privilege: this workflow only reads the tree. Publishing is a separate,
 # deliberate act run from a maintainer's machine.
