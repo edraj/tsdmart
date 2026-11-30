@@ -38,6 +38,7 @@ make sure you define `axiosDmartInstance` with your axios instance before import
 * `csv(query: QueryRequest, options?: {preview?: boolean}) -> Promise<string | CsvPreviewResponse>` - Exports the entries as CSV and resolves to the CSV text; `preview: true` returns what the file would hold instead.
 * `resourcesFromCsv(request: ResourcesFromCSVRequest) -> Promise<ApiResponse>` - Creates or updates entries from a CSV file; `firstRow` resumes at a row.
 * `request(action: ActionRequest) -> Promise<ActionResponse>` - Performs a request action.
+* `append(space_name, subpath, shortname, resource_type, {lines} | {rows}) -> Promise<ActionResponse>` - Adds lines to a jsonl attachment or rows to a csv one (csdmart 1.8.3+).
 * `retrieveEntry(request: RetrieveEntryRequest, scope: string = "managed") -> Promise<ResponseEntry | null>` - Performs a retrieve action.
 * `uploadWithPayload(request: UploadWithPayloadRequest, scope: string = "managed") -> Promise<ApiResponse>` - Uploads a file with a payload.
 * `getSpaces() -> Promise<ApiResponse | null>` - Gets the spaces (user query).

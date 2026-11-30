@@ -504,7 +504,18 @@ export enum RequestType {
   move = "move",
   updateACL = "update_acl",
   assign = "assign",
+  /** csdmart 1.8.3+. Adds to a jsonl or csv attachment; see `Dmart.append`. */
+  append = "append",
 }
+
+/**
+ * What `Dmart.append` adds: `lines` (JSON values, one per line) to a jsonl
+ * attachment, or `rows` (arrays of cells, as many as the header has columns)
+ * to a csv one.
+ */
+export type AppendContent =
+  | { lines: Array<unknown> }
+  | { rows: Array<Array<unknown>> };
 
 export enum ResourceAttachmentType {
   json = "json",
