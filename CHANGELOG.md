@@ -1,3 +1,23 @@
+## 5.14.0
+
+**Compatibility:** for csdmart 1.9.0. With an earlier server, a translation
+keeps only `en`, `ar` and `ku`, and `revision` is absent.
+
+### Added
+
+- **Translations in every language csdmart knows.** `Translation` (a
+  `displayname` or `description`) may hold any of the 28 codes csdmart 1.9.0
+  knows, listed in `languageCodes` (typed `LanguageCode`): `en`, `ar`, `ku`,
+  `fr`, `tr`, `de`, `es`, `it`, `pt`, `nl`, `ru`, `uk`, `pl`, `el`, `sv`,
+  `zh`, `ja`, `ko`, `hi`, `ur`, `bn`, `id`, `ms`, `fa`, `he`, `hy`, `az` and
+  `syr`. csdmart 1.9.0 refuses a key that isn't one of them.
+- **`Language`** gains the 23 new ones, by name (`german`, `spanish`, ...,
+  `syriac`), for a user's language.
+- **`revision`** on `ResponseEntry` and on a `ResponseRecord`'s attributes:
+  the record's revision. Send it back as `attributes.revision` on an update,
+  patch or delete, and the request is refused with `CONFLICT` (409) when the
+  record has changed since.
+
 ## 5.13.0
 
 **Compatibility:** `append` needs csdmart ≥ 1.8.3; the rest is unchanged.
