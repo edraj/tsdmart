@@ -27,6 +27,7 @@ import type {
     GetPayloadRequest,
     KeyAnswer,
     KeyChallenge,
+    KeyKind,
     LoginOptions,
     LoginResponse,
     PasswordResetConfirmRequest,
@@ -382,10 +383,13 @@ export class Dmart {
         return data.attributes as KeyChallenge;
     }
 
-    /** The challenge for a new key, for `navigator.credentials.create` (see {@link makeKey}). */
-    public static async passkeyRegisterChallenge(proof: SecondFactorProof): Promise<KeyChallenge> {
+    /**
+     * The challenge for a new key, for `navigator.credentials.create` (see {@link makeKey}).
+     * `kind` (dmart 1.8.2+) says which kind of key the browser offers first.
+     */
+    public static async passkeyRegisterChallenge(proof: SecondFactorProof, kind?: KeyKind): Promise<KeyChallenge> {
         const {data} = await (await Dmart.http()).post<AttributesResponse<KeyChallenge>>(
-            'user/passkeys/register-options', proof, {headers});
+            'user/passkeys/register-options', proof, {headers, ...(kind ? {params: {kind}} : {})});
         return data.attributes as KeyChallenge;
     }
 

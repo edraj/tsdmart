@@ -1,3 +1,14 @@
+## 5.14.0
+
+**Compatibility:** `kind` needs csdmart ≥ 1.8.2; the rest is unchanged, and
+calls without it work as before.
+
+### Added
+
+- **`passkeyRegisterChallenge(proof, kind?)`:** `kind` is `"security-key"`
+  or `"passkey"`, the kind of key the browser offers first (dmart's
+  `?kind=`). Left out, nothing changes. `KeyKind` is the type.
+
 ## 5.13.0
 
 **Compatibility:** `append` needs csdmart ≥ 1.8.3; the rest is unchanged.

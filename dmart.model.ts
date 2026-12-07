@@ -229,6 +229,13 @@ export interface KeyAnswer {
   credential: Record<string, unknown>;
 }
 
+/**
+ * The kind of key being added (dmart 1.8.2+): a `security-key` (a hardware
+ * key) or a `passkey` (synced by a phone or a password manager). The browser
+ * offers that kind first; left out, dmart asks for neither in particular.
+ */
+export type KeyKind = "security-key" | "passkey";
+
 /** A WebAuthn challenge from dmart: its id, and the options for `navigator.credentials`. */
 export interface KeyChallenge {
   challenge_id: string;
