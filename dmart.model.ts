@@ -693,6 +693,57 @@ export type ApiQueryResponse = ApiResponse & {
   };
 };
 
+/** `"vector"` (the default), or `"hybrid"`, which also runs the word search. */
+export type SemanticSearchMode = "vector" | "hybrid";
+
+/**
+ * POST /managed/semantic-search: the entries nearest a natural-language
+ * query. The server needs pgvector and an embedding provider.
+ */
+export type SemanticSearchRequest = {
+  /** What to look for, in plain words. */
+  query: string;
+  space_name?: string;
+  /** A folder prefix. */
+  subpath?: string;
+  resource_types?: Array<ResourceType>;
+  /** 1 to 100; the server's default is 10. */
+  limit?: number;
+  /**
+   * `"hybrid"` (csdmart 1.7.14+) also finds misspellings, parts of words and
+   * codes, through the word search on each typed word. Needs `space_name`.
+   */
+  mode?: SemanticSearchMode;
+  /**
+   * `@field:value` selectors, written as in a listing's `search`
+   * (`"@payload.body.brand:Apple @payload.body.price:[100 500]"`), that every
+   * hit must meet; no plain words (csdmart 1.8.8+).
+   */
+  search?: string;
+  /**
+   * Up to 10 fields to count the values of over the matched entries:
+   * `"@payload.body.brand"`, `"tags"` (csdmart 1.8.8+). The counts come back
+   * in `attributes.facets`.
+   */
+  facets?: Array<string>;
+};
+
+/** One value of a facet and how many matched entries have it. */
+export type FacetCount = { value: string | number | boolean; count: number };
+
+export type SemanticSearchResponse = ApiResponse & {
+  attributes: {
+    returned: number;
+    /** The entries the search read that the caller may read. */
+    matched: number;
+    /**
+     * Each field asked for in `facets`, without its `@`, to its values, most
+     * frequent first, at most 50. A field with nothing to count is left out.
+     */
+    facets?: Record<string, Array<FacetCount>>;
+  };
+};
+
 /** POST /managed/csv?preview=1: what the export would hold. */
 export type CsvPreviewResponse = ApiResponse & {
   attributes: {

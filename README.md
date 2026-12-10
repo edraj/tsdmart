@@ -35,6 +35,7 @@ make sure you define `axiosDmartInstance` with your axios instance before import
 * `getProfile() -> Promise<ProfileResponse>` - Gets the profile of the current user.
 * `getPermissions() -> Promise<Record<string, Permission>>` - Gets the current user's permission map (`GET /user/permissions`, or the profile's copy on a server without that route) and stores it in `localStorage["permissions"]`.
 * `query(query: QueryRequest) -> Promise<ApiQueryResponse | null>` - Performs a query action.
+* `semanticSearch(request: SemanticSearchRequest) -> Promise<SemanticSearchResponse>` - Natural-language search (`POST /managed/semantic-search`; the server needs pgvector and an embedding provider): `{query, space_name?, subpath?, resource_types?, limit?, mode?, search?, facets?}`. `mode: "hybrid"` (csdmart 1.7.14+) adds the word search and needs `space_name`. `search` takes `@field:value` selectors every hit must meet, and `facets` up to 10 fields whose values are counted over the matched entries into `attributes.facets` (both csdmart 1.8.8+).
 * `csv(query: QueryRequest, options?: {preview?: boolean}) -> Promise<string | CsvPreviewResponse>` - Exports the entries as CSV and resolves to the CSV text; `preview: true` returns what the file would hold instead.
 * `resourcesFromCsv(request: ResourcesFromCSVRequest) -> Promise<ApiResponse>` - Creates or updates entries from a CSV file; `firstRow` resumes at a row.
 * `request(action: ActionRequest) -> Promise<ActionResponse>` - Performs a request action.
