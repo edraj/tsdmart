@@ -94,11 +94,24 @@ export type ApiResponse = {
   records: Array<ApiResponseRecord>;
 };
 
+/**
+ * The language codes a translation may hold: csdmart 1.9.0+ keeps them all,
+ * and refuses any other key; an earlier server keeps en, ar and ku.
+ */
+export const languageCodes = [
+  "en", "ar", "ku", "fr", "tr", "de", "es", "it", "pt", "nl", "ru", "uk", "pl",
+  "el", "sv", "zh", "ja", "ko", "hi", "ur", "bn", "id", "ms", "fa", "he", "hy",
+  "az", "syr",
+] as const;
+
+export type LanguageCode = (typeof languageCodes)[number];
+
+/** A displayname or description, keyed by language code. */
 export type Translation = {
   ar: string;
   en: string;
   ku: string;
-};
+} & Partial<Record<Exclude<LanguageCode, "ar" | "en" | "ku">, string>>;
 
 export enum UserType {
   web = "web",
@@ -360,6 +373,30 @@ export enum Language {
   kurdish = "kurdish",
   french = "french",
   turkish = "turkish",
+  // csdmart 1.9.0+
+  german = "german",
+  spanish = "spanish",
+  italian = "italian",
+  portuguese = "portuguese",
+  dutch = "dutch",
+  russian = "russian",
+  ukrainian = "ukrainian",
+  polish = "polish",
+  greek = "greek",
+  swedish = "swedish",
+  chinese = "chinese",
+  japanese = "japanese",
+  korean = "korean",
+  hindi = "hindi",
+  urdu = "urdu",
+  bengali = "bengali",
+  indonesian = "indonesian",
+  malay = "malay",
+  persian = "persian",
+  hebrew = "hebrew",
+  armenian = "armenian",
+  azerbaijani = "azerbaijani",
+  syriac = "syriac",
 }
 
 export type ProfileResponseRecord = ApiResponseRecord & {
@@ -636,6 +673,12 @@ export type ResponseEntry = MetaExtended & {
   payload?: Payload;
   relationships?: any;
   attachments?: Record<string, unknown>;
+  /**
+   * csdmart 1.9.0+: the record's revision. Send it back as
+   * `attributes.revision` on an update, patch or delete, and the request is
+   * refused with CONFLICT (409) when the record has changed since.
+   */
+  revision?: number;
 };
 
 export type ResponseRecord = {
@@ -652,6 +695,8 @@ export type ResponseRecord = {
     updated_at: string;
     owner_shortname: string;
     payload?: Payload;
+    /** csdmart 1.9.0+: the record's revision (see `ResponseEntry.revision`). */
+    revision?: number;
   };
 };
 

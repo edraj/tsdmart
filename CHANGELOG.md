@@ -1,3 +1,24 @@
+## 5.16.0
+
+**Compatibility:** for csdmart 1.9.0 and later. With an earlier server, a translation
+keeps only `en`, `ar` and `ku`, and `revision` is absent.
+
+### Added
+
+- **Translations in every language csdmart knows.** `Translation` (a
+  `displayname` or `description`) may hold any of the 28 codes csdmart 1.9.0
+  knows, listed in `languageCodes` (typed `LanguageCode`): `en`, `ar`, `ku`,
+  `fr`, `tr`, `de`, `es`, `it`, `pt`, `nl`, `ru`, `uk`, `pl`, `el`, `sv`,
+  `zh`, `ja`, `ko`, `hi`, `ur`, `bn`, `id`, `ms`, `fa`, `he`, `hy`, `az` and
+  `syr`. csdmart 1.9.0 refuses any other key on `/managed/request`, `/user/create`
+  and `/user/profile`.
+- **`Language`** gains the 23 new ones, by name (`german`, `spanish`, ...,
+  `syriac`), for a user's language.
+- **`revision`** on `ResponseEntry` and on a `ResponseRecord`'s attributes:
+  the record's revision. Send it back as `attributes.revision` on an update,
+  patch or delete, and that record fails with `CONFLICT` (409, inside the
+  request's 430) when it has changed since.
+
 ## 5.15.0
 
 **Compatibility:** semantic search needs a csdmart with pgvector and an
