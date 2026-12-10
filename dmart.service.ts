@@ -15,6 +15,8 @@ import type {
     AppendContent,
     ApiQueryResponse,
     ApiResponse,
+    SemanticSearchRequest,
+    SemanticSearchResponse,
     ClientConfigResponse,
     ClientCredentialsOptions,
     ClientCredentialsToken,
@@ -602,6 +604,24 @@ export class Dmart {
         const {data} = await (await Dmart.http()).post<ApiQueryResponse>(
             `${scope}/query`,
             query,
+            {headers}
+        );
+        return data;
+    }
+
+    /**
+     * Natural-language search (POST /managed/semantic-search): the entries
+     * nearest the meaning of `request.query`, among those the caller may
+     * read. Each record's attributes carry `similarity` (0 to 1), `uri` and
+     * `displayname`, and in hybrid mode `found_by`. `search` narrows the hits
+     * by field and `facets` counts values over them (csdmart 1.8.8+).
+     * @param request - the query, and optionally where to look, how many, the mode, selectors and fields to count
+     * @returns Promise resolving to the hits, with `returned`, `matched` and any `facets`
+     */
+    public static async semanticSearch(request: SemanticSearchRequest): Promise<SemanticSearchResponse> {
+        const {data} = await (await Dmart.http()).post<SemanticSearchResponse>(
+            "managed/semantic-search",
+            request,
             {headers}
         );
         return data;
